@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Practice 1: Profile</title>
+  <style>
+    body { font-family: system-ui, Arial, sans-serif; margin: 2rem; line-height: 1.5; }
+    .card { max-width: 720px; border: 1px solid #ccc; border-radius: 12px; padding: 1.25rem; }
+    .row { display:flex; gap:1rem; align-items:center; }
+    img { width:140px; height:140px; object-fit:cover; border-radius:50%; }
+    a { color:#0b5ed7; text-decoration:none; } a:hover{ text-decoration:underline; }
+    .video { margin-top:1rem; width:100%; max-width:640px; aspect-ratio:16/9; }
+    .video-wrap { position: relative; width: 100%; max-width: 640px; aspect-ratio: 16 / 9; }
+    .video-wrap iframe { position: absolute; inset: 0; width: 100%; height: 100%; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="row">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/90/Kansas_Jayhawks_1946_logo.svg/1200px-Kansas_Jayhawks_1946_logo.svg.png" alt="My Photo (placeholder)">
+      <div>
+        <h1>Jake Ernsting</h1>
+        <p>Hello, I am a sophomore computer science student from Kansas City! </p>
+        <p>Here is a link for more about me: <a href="https://www.linkedin.com/in/jake-ernsting-2579422a4/" target="_blank" rel="noopener">W3Schools HTML</a></p>
+      </div>
+    </div>
+    <h2>Fun Video</h2>
+    <div class="video_wrap">
+        <iframe width="560" height="315" src="https://www.youtube.com/embed/Aq5WXmQQooo?si=7tgJ42Ma_dILGkk0" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    </div>
+  </div>
+</body>
+</html>

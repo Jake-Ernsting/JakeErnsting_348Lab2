@@ -1,0 +1,46 @@
+@'
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Practice 2: Color & Border Controls</title>
+  <style>
+    body { font-family: system-ui, Arial, sans-serif; margin:2rem; }
+    .controls { display:grid; grid-template-columns: repeat(4, minmax(120px,1fr)); gap:.75rem; max-width:760px; }
+    label { display:block; font-size:.9rem; }
+    input { width:100%; padding:.4rem; }
+    #box { margin-top:1rem; padding:1rem; border:2px solid #333; }
+  </style>
+</head>
+<body>
+  <h1> Font & Border Controls</h1>
+  <div class="controls">
+    <div><label>Text R (0–255)<input id="tr" type="number" min="0" max="255" value="0"></label></div>
+    <div><label>Text G (0–255)<input id="tg" type="number" min="0" max="255" value="0"></label></div>
+    <div><label>Text B (0–255)<input id="tb" type="number" min="0" max="255" value="0"></label></div>
+    <div><label>Border Width (px)<input id="bw" type="number" min="0" max="20" value="2"></label></div>
+    <div><label>Border R (0–255)<input id="br" type="number" min="0" max="255" value="51"></label></div>
+    <div><label>Border G (0–255)<input id="bg" type="number" min="0" max="255" value="51"></label></div>
+    <div><label>Border B (0–255)<input id="bb" type="number" min="0" max="255" value="51"></label></div>
+    <div><button id="apply">Apply</button></div>
+  </div>
+
+  <div id="box">
+    <p id="para">We the People of the United States, in Order to form a more perfect Union, establish Justice, insure domestic Tranquility, provide for the common defence, promote the general Welfare, and secure the Blessings of Liberty to ourselves and our Posterity, do ordain and establish this Constitution for the United States of America.</p>
+  </div>
+
+  <script>
+    const clamp = n => { n=Number(n); return Number.isFinite(n)? Math.min(255,Math.max(0,Math.floor(n))) : 0; };
+    const px = n => (Number.isFinite(Number(n)) ? Math.max(0,Number(n)) : 0) + "px";
+    const rgb = (r,g,b) => `rgb(${clamp(r)}, ${clamp(g)}, ${clamp(b)})`;
+    document.getElementById('apply').addEventListener('click', () => {
+      const v = id => document.getElementById(id).value;
+      document.getElementById('para').style.color = rgb(v('tr'),v('tg'),v('tb'));
+      const box = document.getElementById('box');
+      box.style.borderColor = rgb(v('br'),v('bg'),v('bb'));
+      box.style.borderWidth = px(v('bw'));
+    });
+  </script>
+</body>
+</html>
+'@ | Set-Content -Encoding UTF8 practice2.html

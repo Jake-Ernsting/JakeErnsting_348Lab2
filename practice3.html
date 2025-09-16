@@ -1,0 +1,43 @@
+@'
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Practice 3: Password Verification</title>
+  <style>
+    body { font-family: system-ui, Arial, sans-serif; margin:2rem; }
+    form { display:grid; gap:.75rem; max-width:420px; }
+    input { padding:.5rem; }
+    .ok { color:#0a0; } .bad { color:#a00; }
+  </style>
+</head>
+<body>
+  <h1>Password Verification</h1>
+  <form id="pwForm">
+    <label>Enter password (min 8 chars)
+      <input id="p1" type="password" required>
+    </label>
+    <label>Re-enter password
+      <input id="p2" type="password" required>
+    </label>
+    <button type="submit">Verify</button>
+  </form>
+  <p id="msg"></p>
+
+  <script>
+    document.getElementById('pwForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const a = document.getElementById('p1').value;
+      const b = document.getElementById('p2').value;
+      const msg = document.getElementById('msg');
+
+      if (a.length < 8) { alert("Password must be at least 8 characters."); msg.textContent="Too short."; msg.className="bad"; return; }
+      if (a !== b) { alert("Passwords do not match."); msg.textContent="Passwords do not match."; msg.className="bad"; return; }
+      alert("Passwords match");
+      msg.textContent="Success: passwords match.";
+      msg.className="ok";
+    });
+  </script>
+</body>
+</html>
+'@ | Set-Content -Encoding UTF8 practice3.html
