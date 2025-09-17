@@ -1,4 +1,3 @@
-@'
 <?php
 function clean_int($key, $default=10){
   if(!isset($_GET[$key])) return $default;
@@ -55,4 +54,4 @@ $n = clean_int('n', 10);
   </table>
 </body>
 </html>
-'@ | Set-Content -Encoding UTF8 practice4.php
+
